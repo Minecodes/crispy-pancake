@@ -1,0 +1,35 @@
+{
+  "name": "lnreader-opds-plugin",
+  "version": "3.0.0",
+  "description": "OPDS 1.2 / 2.0 plugin for LNReader, compatible with lnreader/lnreader-plugins",
+  "type": "module",
+  "scripts": {
+    "build:compile": "npx tsc --project tsconfig.production.json",
+    "build:manifest": "node ./scripts/build-plugin-manifest.js",
+    "build:full": "npm run build:compile && npm run build:manifest && node ./scripts/copy-legacy-plugin-path.js",
+    "serve": "npm run build:full && node ./scripts/serve-repo.js",
+    "publish:plugins": "chmod +x ./scripts/publish-plugins.sh && ./scripts/publish-plugins.sh",
+    "typecheck": "node ./scripts/typecheck-plugins.js plugins/multi/opds.ts",
+    "lint": "npx eslint .",
+    "lint:fix": "npx eslint . --fix",
+    "format": "npx prettier --write \"./**/*.{js,ts,mjs}\"",
+    "format:check": "npx prettier --check \"./**/*.{js,ts,mjs}\"",
+    "test": "node --test tests/opds.test.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@noble/ciphers": "^2.1.1",
+    "cheerio": "^1.0.0",
+    "terser": "^5.36.0",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.5.0",
+    "@types/node": "^24.8.1",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "globals": "^15.6.0",
+    "prettier": "^3.2.5",
+    "typescript-eslint": "^7.14.1"
+  }
+}

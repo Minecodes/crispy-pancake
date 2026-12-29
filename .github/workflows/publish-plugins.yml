@@ -1,0 +1,44 @@
+name: Publish Plugins
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'plugins/**'
+      - 'public/**'
+      - 'scripts/**'
+      - '.github/workflows/publish-plugins.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish Plugins
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install Dependencies
+        run: npm install --ignore-scripts
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Publish Plugins
+        run: npm run publish:plugins
+        shell: bash

@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "jsx": "react",
+    "target": "ES5",
+    "module": "CommonJS",
+    "moduleResolution": "node10",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@plugins/*": ["./plugins/*"],
+      "@libs/*": ["./src/libs/*"]
+    },
+    "resolveJsonModule": true,
+    "rootDir": ".",
+    "outDir": ".js",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noCheck": true,
+    "noResolve": true
+  },
+  "exclude": [
+    "./plugins/**/*.broken.ts",
+    "./.js/**/*",
+    "scripts/**",
+    "docs/**",
+    "./src/*.*",
+    "./*.*",
+    "public/**",
+    ".github/**",
+    ".husky/**",
+    "node_modules/**",
+    "tests/**",
+    "./src/**",
+    "./plugins/multisrc/*"
+  ]
+}
