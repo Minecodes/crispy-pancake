@@ -1,0 +1,22 @@
+[
+	{
+		"id": "kavita",
+		"name": "Kavita",
+		"site": "https://www.kavitareader.com",
+		"lang": "Multi",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/Minecodes/crispy-pancake/plugins/v3.0.0/.js/src/plugins/multi/kavita.js",
+		"iconUrl": "https://raw.githubusercontent.com/Minecodes/crispy-pancake/plugins/v3.0.0/public/static/src/multi/kavita/icon.png",
+		"hasSettings": true
+	},
+	{
+		"id": "opds",
+		"name": "OPDS",
+		"site": "https://opds.io",
+		"lang": "Multi",
+		"version": "1.0.0",
+		"url": "https://raw.githubusercontent.com/Minecodes/crispy-pancake/plugins/v3.0.0/.js/src/plugins/multi/opds.js",
+		"iconUrl": "https://raw.githubusercontent.com/Minecodes/crispy-pancake/plugins/v3.0.0/public/static/src/multi/opds/icon.png",
+		"hasSettings": true
+	}
+]
