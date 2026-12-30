@@ -433,7 +433,7 @@ function inflateRaw(
   const reader = new BitReader(input, start, end);
   const out = new GrowableBuffer(sizeHint > 0 ? sizeHint : (end - start) * 2);
 
-  let isLast = 0;
+  let isLast: number;
   do {
     isLast = reader.readBits(1);
     const btype = reader.readBits(2);

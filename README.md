@@ -90,7 +90,7 @@ After adding the repository:
 
 ## Development
 
-Prerequisites: Node.js >= 22
+Prerequisites: Node.js >= 26
 
 ```bash
 npm install

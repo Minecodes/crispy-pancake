@@ -3,6 +3,9 @@
   "version": "3.0.0",
   "description": "OPDS 1.2 / 2.0 plugin for LNReader, compatible with lnreader/lnreader-plugins",
   "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
   "scripts": {
     "build:compile": "npx tsc --project tsconfig.production.json",
     "build:manifest": "node ./scripts/build-plugin-manifest.js",
@@ -18,18 +21,18 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@noble/ciphers": "^2.1.1",
-    "cheerio": "^1.0.0",
-    "terser": "^5.36.0",
-    "typescript": "^5.7.2"
+    "@noble/ciphers": "^2.5.0",
+    "cheerio": "^1.2.0",
+    "terser": "^5.51.4",
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@eslint/js": "^9.5.0",
-    "@types/node": "^24.8.1",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
-    "globals": "^15.6.0",
-    "prettier": "^3.2.5",
-    "typescript-eslint": "^7.14.1"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.79.0"
   }
 }

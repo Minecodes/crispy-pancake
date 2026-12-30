@@ -59,7 +59,7 @@ export function createRepoServer({ rootDir = process.cwd() } = {}) {
 
     const host = req.headers.host || 'localhost:3000';
     const origin = `http://${host}`;
-    let pathname = '/';
+    let pathname;
     try {
       pathname = new URL(req.url || '/', origin).pathname;
     } catch {

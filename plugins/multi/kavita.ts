@@ -850,7 +850,7 @@ class KavitaPlugin implements Plugin.PluginBase {
     }
 
     let sortField: number = SeriesSortField.SortName;
-    let isAscending = true;
+    let isAscending: boolean;
     if (options?.showLatestNovels) {
       sortField = SeriesSortField.LastChapterAdded;
       isAscending = false;
