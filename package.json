@@ -9,12 +9,12 @@
     "build:full": "npm run build:compile && npm run build:manifest && node ./scripts/copy-legacy-plugin-path.js",
     "serve": "npm run build:full && node ./scripts/serve-repo.js",
     "publish:plugins": "chmod +x ./scripts/publish-plugins.sh && ./scripts/publish-plugins.sh",
-    "typecheck": "node ./scripts/typecheck-plugins.js plugins/multi/opds.ts",
+    "typecheck": "node ./scripts/typecheck-plugins.js plugins/multi/opds.ts plugins/multi/kavita.ts",
     "lint": "npx eslint .",
     "lint:fix": "npx eslint . --fix",
     "format": "npx prettier --write \"./**/*.{js,ts,mjs}\"",
     "format:check": "npx prettier --check \"./**/*.{js,ts,mjs}\"",
-    "test": "node --test tests/opds.test.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "license": "MIT",
   "dependencies": {

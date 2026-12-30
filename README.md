@@ -1,13 +1,14 @@
-# LNReader OPDS Plugin
+# LNReader OPDS & Kavita Plugins
 
-A generic **OPDS 1.2 (Atom XML)** and **OPDS 2.0 (JSON)** plugin for [LNReader](https://github.com/lnreader/lnreader) with built-in **EPUB 2 / EPUB 3** and **Readium WebPub** reading support.
+Self-hosted **OPDS 1.2 / 2.0** and **Kavita** plugins for [LNReader](https://github.com/lnreader/lnreader) with built-in **EPUB 2 / EPUB 3** and **Readium WebPub** reading support.
 
 This repository is structured to be both:
-- **Standalone**: publish directly from this repo and add it as a custom LNReader plugin repository.
-- **Drop-in compatible** with [`lnreader/lnreader-plugins`](https://github.com/lnreader/lnreader-plugins): copy `plugins/multi/opds.ts` and `public/static/src/multi/opds/icon.png` directly into upstream `lnreader-plugins`.
+- **Standalone**: includes a built-in LNReader plugin repository (`/.dist/plugins.min.json`, `/.js/src/plugins/multi/*.js`).
+- **Drop-in compatible** with [`lnreader/lnreader-plugins`](https://github.com/lnreader/lnreader-plugins): copy `plugins/multi/*.ts` and `public/static/src/multi/*/icon.png` directly into upstream `lnreader-plugins`.
 
-## Features
+## Plugins Included
 
+### 1. OPDS (`plugins/multi/opds.ts`)
 - **OPDS 1.2 (Atom XML)** and **OPDS 2.0 (JSON)** auto-detection (navigation catalogs, acquisition feeds, `groups`, `rel="next"` pagination)
 - **Built-in pure-JS EPUB 2 & EPUB 3 reader** (zero extra runtime dependencies — pure-JS RFC 1951 DEFLATE inflate & ZIP parser compatible with LNReader's Android/Hermes runtime)
   - Supports **EPUB 3 `nav`** and **EPUB 2 `toc.ncx`** chapter titles
@@ -18,14 +19,19 @@ This repository is structured to be both:
 - **Readium WebPub Manifest (`application/webpub+json`)** support (reading order, nested TOC, relative image resolution)
 - **HTML, plain text, and OPDS-PSE streaming (`http://vaemendis.net/opds-pse/stream`)** fallback support
 - **Search discovery**: OpenSearch XML (`application/opensearchdescription+xml`), OPDS 2.0 RFC 6570 templates (`{?query}` / `{?q}` / `{searchTerms}`), direct Atom search, and client-side fallback filtering
-- **Authentication** (read dynamically at runtime without restarting the app):
-  - Auto (HTTP Basic when credentials are set)
-  - None
-  - HTTP Basic (UTF-8 safe)
-  - Bearer Token
-  - API Key Header (`X-API-Key`)
-  - Auth headers are synced to `imageRequestInit.headers` for cover and streaming images
+- **Authentication**: Auto, None, HTTP Basic (UTF-8 safe), Bearer Token, API Key (`X-API-Key`), synced to `imageRequestInit.headers`
 - **Navigation auto-follow & feed filters**: `Feed Section` (`Auto`, `Popular`, `New / Recent`, `All Books`, `Direct Feed`) and `Sub-feed URL or Path`
+
+### 2. Kavita (`plugins/multi/kavita.ts`)
+Uses the **Kavita REST API** directly and accepts either your Kavita server URL or your **Kavita OPDS URL** (`http://host:5000/api/opds/<apiKey>` — automatically extracts the server base URL and API key).
+- **Automatic Comic/Manga/PDF exclusion**: strictly restricts results across browse, search, and direct series lookup to **Book** (`LibraryType = 2`) and **Light Novel** (`LibraryType = 4`) libraries containing **EPUB** (`MangaFormat = 3`) files. Manga, Comic, Image, ComicVine, Archive (CBZ/CBR), and PDF items are never displayed.
+- **Library visibility controls**:
+  - `Allowed Library Types`: `Books & Light Novels (No Comics/Manga)`, `Light Novels Only`, or `Books Only`
+  - `Visible Libraries`: comma-separated allowlist of library names or IDs (empty = all allowed Book/Light Novel libraries)
+  - `Hidden Libraries`: comma-separated blocklist of library names or IDs
+  - In-app `Library` filter with autocomplete suggestions from your visible libraries
+- **Authentication**: API Key / OPDS Key (`/api/Plugin/authenticate`, recommended) or Username/Password (`/api/Account/login`), with automatic JWT refresh retry on `401` and `Authorization` header syncing on `imageRequestInit`.
+- **Chapter & metadata support**: splits EPUB books using Kavita's `/api/Book/{id}/chapters` TOC (with nested children, single-book toggle, and empty-TOC fallback), maps full metadata/status/genres/authors, and resolves `book-resources` and SVG `<image>` URLs with your API key.
 
 ## Installation in LNReader
 

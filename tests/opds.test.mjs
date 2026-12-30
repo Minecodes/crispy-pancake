@@ -1111,15 +1111,15 @@ describe('LNReader OPDS plugin (compiled bundle in strict host sandbox)', () => 
       fs.readFileSync(path.resolve('.dist/plugins.min.json'), 'utf8'),
     );
     assert.deepEqual(manifest, minManifest);
-    assert.equal(manifest.length, 1);
-    assert.equal(manifest[0].id, 'opds');
-    assert.equal(manifest[0].name, 'OPDS');
-    assert.equal(manifest[0].lang, 'Multi');
-    assert.equal(manifest[0].version, '1.0.0');
-    assert.equal(manifest[0].hasSettings, true);
-    assert.match(manifest[0].url, /\.js\/src\/plugins\/multi\/opds\.js$/);
+    const opdsEntry = manifest.find(p => p.id === 'opds');
+    assert.ok(opdsEntry, 'opds plugin should exist in manifest');
+    assert.equal(opdsEntry.name, 'OPDS');
+    assert.equal(opdsEntry.lang, 'Multi');
+    assert.equal(opdsEntry.version, '1.0.0');
+    assert.equal(opdsEntry.hasSettings, true);
+    assert.match(opdsEntry.url, /\.js\/src\/plugins\/multi\/opds\.js$/);
     assert.match(
-      manifest[0].iconUrl,
+      opdsEntry.iconUrl,
       /public\/static\/src\/multi\/opds\/icon\.png$/,
     );
 
@@ -1161,20 +1161,21 @@ describe('LNReader OPDS plugin (compiled bundle in strict host sandbox)', () => 
       const manifestRes = await fetch(`${origin}/.dist/plugins.min.json`);
       assert.equal(manifestRes.status, 200);
       const entries = await manifestRes.json();
-      assert.equal(entries.length, 1);
-      assert.equal(entries[0].url, `${origin}/.js/src/plugins/multi/opds.js`);
+      const opdsEntry = entries.find(p => p.id === 'opds');
+      assert.ok(opdsEntry, 'opds plugin should be served in manifest');
+      assert.equal(opdsEntry.url, `${origin}/.js/src/plugins/multi/opds.js`);
       assert.equal(
-        entries[0].iconUrl,
+        opdsEntry.iconUrl,
         `${origin}/public/static/src/multi/opds/icon.png`,
       );
 
-      const bundleRes = await fetch(entries[0].url);
+      const bundleRes = await fetch(opdsEntry.url);
       assert.equal(bundleRes.status, 200);
       assert.match(bundleRes.headers.get('content-type') || '', /javascript/);
       const bundleText = await bundleRes.text();
       assert.ok(bundleText.length > 1000);
 
-      const iconRes = await fetch(entries[0].iconUrl);
+      const iconRes = await fetch(opdsEntry.iconUrl);
       assert.equal(iconRes.status, 200);
       assert.equal(iconRes.headers.get('content-type'), 'image/png');
       const iconBuf = Buffer.from(await iconRes.arrayBuffer());
